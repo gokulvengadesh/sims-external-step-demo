@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Register</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Register to continue</h1>
+    <p class="muted">Fill in your details. When you submit, the chat continues automatically.</p>
+
+    <p id="noref" class="bad" hidden>This page needs the link from the chat. Ask the assistant for the registration link and open it from there.</p>
+
+    <form id="form" method="post" action="/submit">
+      <!-- The conversation's reference from the link (?cxref=...). Sent back to CX AI unchanged. -->
+      <input type="hidden" name="cxref" id="cxref">
+
+      <label>Full name *<input name="fullName" required maxlength="120" autocomplete="name"></label>
+      <label>Email *<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+      <label>Phone number *<input name="phone" type="tel" required maxlength="40" autocomplete="tel" placeholder="+971 50 123 4567"></label>
+      <label>Company<input name="company" maxlength="120" autocomplete="organization"></label>
+      <label>Interested in
+        <select name="interest">
+          <option value="">Choose one</option>
+          <option>Pricing</option>
+          <option>Product demo</option>
+          <option>Support</option>
+          <option>Partnership</option>
+        </select>
+      </label>
+
+      <button type="submit" name="action" value="complete">Submit</button>
+      <button type="submit" name="action" value="fail" class="secondary" formnovalidate>I don't want to register</button>
+    </form>
+  </main>
+
+  <script>
+    // Read the reference the agent's link carried and keep it in the form.
+    var ref = new URLSearchParams(location.search).get("cxref") || "";
+    document.getElementById("cxref").value = ref;
+    if (!ref) {
+      document.getElementById("noref").hidden = false;
+      document.getElementById("form").hidden = true;
+    }
+  </script>
+</body>
+</html>
